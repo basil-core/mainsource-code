@@ -1,0 +1,97 @@
+/* Project Title: Weather Data Analyzer (Roll No. 49) */
+/* Course : 26ESC113 Programming Essentials with C - Stage 1 */
+/* Functionalities: 1. Add Day 2. View All Days 3. Search by S.No.*/
+#include <stdio.h>
+#include <string.h>
+#define MAX_DAYS 100
+int main() {
+// Parallel arrays to store daily weather records
+char dayLabel[MAX_DAYS][25];
+float maxTemp[MAX_DAYS];
+float minTemp[MAX_DAYS];
+int count = 0; // Tracks total number of days logged
+int choice = 0; // Stores user menu selection
+int searchSno = 0; // Stores S.No. entered for searching
+int i = 0; // Loop counter variable
+printf("------------------------------------------------\n");
+printf(" WEATHER DATA ANALYZER \n");
+printf("------------------------------------------------\n");
+// Main menu-driven loop
+do {
+printf("\n--- MAIN MENU ---\n");
+printf("1. Add Day (Maximum & Minimum Temperature)\n");
+printf("2. View All Days\n");
+printf("3. Search Day by S.No.\n");
+printf("4. Exit\n");
+printf("Enter your choice (1-4): ");
+scanf("%d", &choice);
+switch (choice) {
+case 1:
+// Functionality 1: Add day with max & min temperature
+if (count >= MAX_DAYS) {
+printf("\n[Error] Storage limit reached!\n");
+} else {
+printf("\n--- Add Weather Record (S.No. %d) ---\n", count + 1);
+printf("Enter Day / Date (e.g., Day1 or 19-Nov): ");
+scanf("%s", dayLabel[count]);
+printf("Enter Maximum Temperature (in Celsius): ");
+scanf("%f", &maxTemp[count]);
+printf("Enter Minimum Temperature (in Celsius): ");
+scanf("%f", &minTemp[count]);
+// Logical validation: ensure Max >= Min temperature
+if (maxTemp[count] < minTemp[count]) {
+printf("[Warning] Max < Min! Swapping values...\n");
+float temp = maxTemp[count];
+maxTemp[count] = minTemp[count];
+minTemp[count] = temp;
+}
+count++;
+printf("[Success] Record added under S.No. %d\n", count);
+}
+break;
+case 2:
+// Functionality 2: View all logged days in tabular format
+if (count == 0) {
+printf("\n[Info] No weather records found.\n");
+} else {
+printf("\n------------------------------------------------------------\n");
+printf("%-6s %-14s %-12s %-12s %-10s\n",
+"S.No.", "Day/Date", "Max (C)", "Min (C)", "Range");
+printf("------------------------------------------------------------\n");
+for (i = 0; i < count; i++) {
+float variation = maxTemp[i] - minTemp[i];
+printf("%-6d %-14s %-12.2f %-12.2f %-10.2f\n",
+i + 1, dayLabel[i], maxTemp[i], minTemp[i], variation);
+}
+printf("------------------------------------------------------------\n");
+}
+break;
+case 3:
+// Functionality 3: Search day by S.No.
+if (count == 0) {
+printf("\n[Info] Database is empty. Nothing to search.\n");
+} else {
+printf("\nEnter S.No. to search (1 to %d): ", count);
+scanf("%d", &searchSno);
+if (searchSno >= 1 && searchSno <= count) {
+int idx = searchSno - 1;
+float range = maxTemp[idx] - minTemp[idx];
+printf("\n--- Weather Details for S.No. %d ---\n", searchSno);
+printf("Day / Date : %s\n", dayLabel[idx]);
+printf("Maximum Temperature : %.2f C\n", maxTemp[idx]);
+printf("Minimum Temperature : %.2f C\n", minTemp[idx]);
+printf("Diurnal Variation : %.2f C\n", range);
+} else {
+printf("\n[Error] Invalid S.No. %d! Record not found.\n", searchSno);
+}
+}
+break;
+case 4:
+printf("\nExiting Weather Data Analyzer. Thank you!\n");
+break;
+default:
+printf("\n[Error] Invalid choice! Please enter 1 to 4.\n");
+}
+} while (choice != 4);
+return 0;
+}
